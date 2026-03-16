@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>ToolStack — Free American Utility Tools | Tip, Mortgage, GPA & More</title>
+  <meta name="description" content="10 free everyday calculators for Americans. Tip calculator, paycheck estimator, mortgage calculator, GPA calculator, unit converter and more. No ads, no signup, instant results." />
+  <meta name="keywords" content="tip calculator, paycheck calculator, mortgage calculator, GPA calculator, unit converter, BMI calculator, age calculator, road trip cost, savings goal calculator, final exam grade calculator" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://toolstack.vercel.app/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="ToolStack — 10 Free American Utility Tools" />
+  <meta property="og:description" content="Free calculators Americans use every day. No ads. No signup. Just tools." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://toolstack.vercel.app/" />
+
+  <!-- JSON-LD Structured Data (helps Google show rich results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "ToolStack",
+    "url": "https://toolstack.vercel.app",
+    "description": "10 free everyday utility tools for Americans",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://toolstack.vercel.app/?tool={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a08;
+      --surface: #111110;
+      --card: #181816;
+      --border: #2a2a26;
+      --accent: #f0e040;
+      --accent2: #ff6b35;
+      --text: #f0ede6;
+      --muted: #888880;
+      --green: #4ade80;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(10,10,8,0.92);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.04em; }
+    .logo span { color: var(--accent); }
+    .nav-badge {
+      background: var(--accent); color: #0a0a08;
+      font-size: 0.7rem; font-weight: 700;
+      padding: 0.2rem 0.6rem; border-radius: 2px;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    /* ── HERO ── */
+    .hero { padding: 6rem 3rem 4rem; max-width: 1100px; margin: 0 auto; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: 'DM Mono', monospace; font-size: 0.75rem;
+      color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+    .hero-eyebrow::before { content:''; display:block; width:2rem; height:1px; background:var(--accent); }
+    h1 {
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 800; line-height: 0.95;
+      letter-spacing: -0.04em; margin-bottom: 1.5rem;
+    }
+    h1 .line2 { color: var(--accent); display: block; }
+    .hero-sub { font-size: 1.15rem; color: var(--muted); max-width: 520px; line-height: 1.6; font-weight: 400; margin-bottom: 3rem; }
+    .hero-stats { display: flex; gap: 3rem; flex-wrap: wrap; }
+    .stat-num { font-size: 2rem; font-weight: 800; color: var(--accent); letter-spacing: -0.04em; }
+    .stat-label { font-size: 0.8rem; color: var(--muted); font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ── TOOLS ── */
+    .divider { height: 1px; background: linear-gradient(90deg,transparent,var(--border) 20%,var(--border) 80%,transparent); margin: 0 3rem; }
+    .tools-section { padding: 4rem 3rem; max-width: 1100px; margin: 0 auto; }
+    .section-label { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 2rem; }
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(300px,1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .tool-card {
+      background: var(--card); padding: 2rem; cursor: pointer;
+      transition: background 0.15s; position: relative; overflow: hidden;
+      border: none; text-align: left; width: 100%; color: var(--text); font-family: 'Syne', sans-serif;
+    }
+    .tool-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform 0.2s ease; }
+    .tool-card:hover { background: #1e1e1b; }
+    .tool-card:hover::after { transform:scaleX(1); }
+    .tool-number { font-family:'DM Mono',monospace; font-size:0.68rem; color:var(--muted); letter-spacing:0.1em; margin-bottom:1.2rem; }
+    .tool-icon { font-size:2rem; margin-bottom:1rem; display:block; }
+    .tool-name { font-size:1.15rem; font-weight:700; letter-spacing:-0.02em; color:var(--text); margin-bottom:0.4rem; }
+    .tool-desc { font-size:0.85rem; color:var(--muted); line-height:1.5; font-weight:400; }
+    .tool-tag { display:inline-block; margin-top:1rem; font-family:'DM Mono',monospace; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent2); padding:0.2rem 0.5rem; border:1px solid var(--accent2); border-radius:2px; }
+
+    /* ── PANEL ── */
+    .tool-panel { position:fixed; inset:0; z-index:200; display:flex; align-items:flex-end; justify-content:center; pointer-events:none; opacity:0; transition:opacity 0.2s ease; }
+    .tool-panel.active { pointer-events:all; opacity:1; }
+    .panel-overlay { position:absolute; inset:0; background:rgba(0,0,0,0.8); backdrop-filter:blur(4px); }
+    .panel-content {
+      position:relative; background:var(--card); border:1px solid var(--border); border-bottom:none;
+      width:100%; max-width:680px; max-height:90vh; overflow-y:auto;
+      transform:translateY(40px); transition:transform 0.25s cubic-bezier(0.16,1,0.3,1);
+      border-radius:16px 16px 0 0;
+    }
+    .tool-panel.active .panel-content { transform:translateY(0); }
+    .panel-header { display:flex; justify-content:space-between; align-items:center; padding:1.5rem 2rem; border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--card); }
+    .panel-title { font-size:1.1rem; font-weight:700; letter-spacing:-0.02em; }
+    .panel-close { background:var(--border); border:none; color:var(--text); width:32px; height:32px; border-radius:50%; cursor:pointer; font-size:1rem; display:flex; align-items:center; justify-content:center; transition:background 0.15s; }
+    .panel-close:hover { background:#333; }
+    .panel-body { padding:2rem; }
+
+    /* ── FORM ── */
+    .field { margin-bottom:1.2rem; }
+    label { display:block; font-family:'DM Mono',monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:0.5rem; }
+    input, select { width:100%; background:var(--surface); border:1px solid var(--border); border-radius:6px; color:var(--text); font-family:'Syne',sans-serif; font-size:1rem; padding:0.75rem 1rem; outline:none; transition:border-color 0.15s; }
+    input:focus, select:focus { border-color:var(--accent); }
+    .btn { background:var(--accent); color:#0a0a08; border:none; padding:0.85rem 2rem; font-family:'Syne',sans-serif; font-size:0.95rem; font-weight:700; letter-spacing:-0.01em; cursor:pointer; border-radius:6px; width:100%; transition:opacity 0.15s; margin-top:0.5rem; }
+    .btn:hover { opacity:0.85; }
+    .result-box { margin-top:1.5rem; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:6px; padding:1.5rem; }
+    .result-label { font-family:'DM Mono',monospace; font-size:0.68rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.5rem; }
+    .result-value { font-size:2rem; font-weight:800; letter-spacing:-0.04em; color:var(--accent); }
+    .result-detail { font-size:0.85rem; color:var(--muted); margin-top:0.5rem; line-height:1.6; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+
+    /* ── FOOTER ── */
+    footer { border-top:1px solid var(--border); padding:2.5rem 3rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+    .footer-left { font-family:'DM Mono',monospace; font-size:0.75rem; color:var(--muted); }
+    .footer-links { display:flex; gap:1.5rem; font-family:'DM Mono',monospace; font-size:0.72rem; color:var(--muted); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    .tool-card { animation:fadeUp 0.4s ease both; }
+    .tool-card:nth-child(1){animation-delay:.05s}.tool-card:nth-child(2){animation-delay:.1s}.tool-card:nth-child(3){animation-delay:.15s}
+    .tool-card:nth-child(4){animation-delay:.2s}.tool-card:nth-child(5){animation-delay:.25s}.tool-card:nth-child(6){animation-delay:.3s}
+    .tool-card:nth-child(7){animation-delay:.35s}.tool-card:nth-child(8){animation-delay:.4s}.tool-card:nth-child(9){animation-delay:.45s}
+    .tool-card:nth-child(10){animation-delay:.5s}
+
+    @media(max-width:640px){
+      nav{padding:1rem 1.5rem}.hero{padding:3rem 1.5rem 2rem}.tools-section{padding:2rem 1.5rem}
+      .divider{margin:0 1.5rem}footer{padding:2rem 1.5rem}.row2{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Tool<span>Stack</span></div>
+  <div class="nav-badge">Free · No Signup</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">American Everyday Utilities</div>
+  <h1>Tools that<span class="line2">just work.</span></h1>
+  <p class="hero-sub">10 free calculators and converters built for Americans. No ads. No account. No nonsense. Bookmark it.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">10</div><div class="stat-label">Free Tools</div></div>
+    <div class="stat"><div class="stat-num">0</div><div class="stat-label">Ads</div></div>
+    <div class="stat"><div class="stat-num">0</div><div class="stat-label">Signups</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="tools-section">
+  <div class="section-label">// All tools</div>
+  <div class="tools-grid">
+    <button class="tool-card" onclick="openTool('tip')"><div class="tool-number">01</div><span class="tool-icon">🍽️</span><div class="tool-name">Tip Calculator</div><div class="tool-desc">Split any bill. Calculate tip per person instantly. Works for any group size.</div><span class="tool-tag">Restaurant</span></button>
+    <button class="tool-card" onclick="openTool('paycheck')"><div class="tool-number">02</div><span class="tool-icon">💵</span><div class="tool-name">Paycheck Estimator</div><div class="tool-desc">Estimate your take-home pay after federal taxes. Hourly or salary.</div><span class="tool-tag">Finance</span></button>
+    <button class="tool-card" onclick="openTool('gpa')"><div class="tool-number">03</div><span class="tool-icon">🎓</span><div class="tool-name">GPA Calculator</div><div class="tool-desc">Calculate your semester or cumulative GPA using the 4.0 scale.</div><span class="tool-tag">Education</span></button>
+    <button class="tool-card" onclick="openTool('unit')"><div class="tool-number">04</div><span class="tool-icon">📐</span><div class="tool-name">Unit Converter</div><div class="tool-desc">Miles ↔ km, lbs ↔ kg, °F ↔ °C, gallons ↔ liters and more.</div><span class="tool-tag">Everyday</span></button>
+    <button class="tool-card" onclick="openTool('mortgage')"><div class="tool-number">05</div><span class="tool-icon">🏠</span><div class="tool-name">Mortgage Calculator</div><div class="tool-desc">Monthly payment, total interest, and amortization breakdown.</div><span class="tool-tag">Real Estate</span></button>
+    <button class="tool-card" onclick="openTool('bmi')"><div class="tool-number">06</div><span class="tool-icon">⚖️</span><div class="tool-name">BMI Calculator</div><div class="tool-desc">Body Mass Index in US units (feet, inches, pounds). Instant result.</div><span class="tool-tag">Health</span></button>
+    <button class="tool-card" onclick="openTool('age')"><div class="tool-number">07</div><span class="tool-icon">🎂</span><div class="tool-name">Age Calculator</div><div class="tool-desc">Exact age in years, months, and days. Days until next birthday too.</div><span class="tool-tag">Everyday</span></button>
+    <button class="tool-card" onclick="openTool('fuel')"><div class="tool-number">08</div><span class="tool-icon">⛽</span><div class="tool-name">Road Trip Cost</div><div class="tool-desc">Estimate total gas cost for any road trip with your car's MPG.</div><span class="tool-tag">Travel</span></button>
+    <button class="tool-card" onclick="openTool('savings')"><div class="tool-number">09</div><span class="tool-icon">📈</span><div class="tool-name">Savings Goal</div><div class="tool-desc">How much to save per month to reach your goal by your target date.</div><span class="tool-tag">Finance</span></button>
+    <button class="tool-card" onclick="openTool('grade')"><div class="tool-number">10</div><span class="tool-icon">📝</span><div class="tool-name">Final Exam Grade</div><div class="tool-desc">What score do you need on the final to get the grade you want?</div><span class="tool-tag">Education</span></button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">© 2025 ToolStack · Built for Americans · Free forever</div>
+  <div class="footer-links"><span>No data collected</span><span>No cookies</span><span>Open source</span></div>
+</footer>
+
+<!-- PANEL -->
+<div class="tool-panel" id="toolPanel">
+  <div class="panel-overlay" onclick="closeTool()"></div>
+  <div class="panel-content">
+    <div class="panel-header">
+      <div class="panel-title" id="panelTitle">Tool</div>
+      <button class="panel-close" onclick="closeTool()">✕</button>
+    </div>
+    <div class="panel-body" id="panelBody"></div>
+  </div>
+</div>
+
+<script>
+const tools = {
+  tip:{
+    title:'🍽️ Tip Calculator',
+    render:()=>`<div class="field"><label>Bill Amount ($)</label><input type="number" id="bill" placeholder="47.50"/></div><div class="row2"><div class="field"><label>Tip %</label><input type="number" id="tipPct" value="18"/></div><div class="field"><label>Split among</label><input type="number" id="split" value="2"/></div></div><button class="btn" onclick="T.tip()">Calculate</button><div id="r"></div>`,
+    calc:()=>{
+      const b=+id('bill').value,p=+id('tipPct').value/100,n=+id('split').value||1;
+      if(!b)return;
+      const tip=b*p,tot=b+tip,pp=tot/n;
+      res('r',`$${pp.toFixed(2)}`,`Tip: $${tip.toFixed(2)} · Total: $${tot.toFixed(2)}<br>Each person tips $${(tip/n).toFixed(2)}`,'Per person');
+    }
+  },
+  paycheck:{
+    title:'💵 Paycheck Estimator',
+    render:()=>`<div class="row2"><div class="field"><label>Income</label><input type="number" id="income" placeholder="65000"/></div><div class="field"><label>Type</label><select id="incType"><option value="annual">Annual Salary</option><option value="hourly">Hourly</option></select></div></div><div class="field"><label>Hrs/week (if hourly)</label><input type="number" id="hours" value="40"/></div><div class="field"><label>Pay period</label><select id="payPeriod"><option value="26">Bi-weekly</option><option value="24">Semi-monthly</option><option value="12">Monthly</option><option value="52">Weekly</option></select></div><button class="btn" onclick="T.paycheck()">Estimate</button><div id="r"></div>`,
+    calc:()=>{
+      let a=+id('income').value;
+      if(!a)return;
+      if(id('incType').value==='hourly')a=a*(+id('hours').value||40)*52;
+      const per=+id('payPeriod').value;
+      let tax=0,prev=0;
+      for(const[lim,rate] of[[11600,.10],[44725,.12],[95375,.22],[201050,.24],[383900,.32],[487450,.35],[Infinity,.37]]){
+        const t=Math.min(a,lim)-prev; if(t<=0)break; tax+=t*rate; prev=lim;
+      }
+      const fica=a*.0765,net=a-tax-fica,pp=net/per;
+      res('r',`$${fmt(pp.toFixed(0))}`,`Annual gross: $${fmt(a.toFixed(0))} · Est. federal tax: $${fmt(tax.toFixed(0))} · FICA: $${fmt(fica.toFixed(0))}<br><small style="color:#666">Estimate only · consult a CPA</small>`,'Take-home per paycheck');
+    }
+  },
+  gpa:{
+    title:'🎓 GPA Calculator',
+    render:()=>`<div id="gpaRows">${[1,2,3,4].map(i=>`<div class="row2" style="margin-bottom:.8rem"><div class="field" style="margin:0"><label>Course ${i} Grade</label><select class="gG"><option>A</option><option>A-</option><option>B+</option><option>B</option><option>B-</option><option>C+</option><option>C</option><option>C-</option><option>D</option><option>F</option></select></div><div class="field" style="margin:0"><label>Credits</label><input class="gC" type="number" value="3"/></div></div>`).join('')}</div><button class="btn" onclick="T.gpa()">Calculate GPA</button><div id="r"></div>`,
+    calc:()=>{
+      const map={A:4,'A-':3.7,'B+':3.3,B:3,'B-':2.7,'C+':2.3,C:2,'C-':1.7,D:1,F:0};
+      const gs=[...document.querySelectorAll('.gG')],cs=[...document.querySelectorAll('.gC')];
+      let pts=0,creds=0;
+      gs.forEach((g,i)=>{const c=+cs[i].value||0;pts+=map[g.value]*c;creds+=c;});
+      if(!creds)return;
+      const gpa=(pts/creds).toFixed(2);
+      res('r',`${gpa} / 4.0`,`${creds} credit hours · ${pts.toFixed(1)} quality points`,'Your GPA');
+    }
+  },
+  unit:{
+    title:'📐 Unit Converter',
+    render:()=>`<div class="field"><label>Category</label><select id="unitCat" onchange="renderUF()"><option value="temp">Temperature (°F ↔ °C)</option><option value="weight">Weight (lbs ↔ kg)</option><option value="dist">Distance (miles ↔ km)</option><option value="vol">Volume (gallons ↔ liters)</option><option value="area">Area (sq ft ↔ sq m)</option></select></div><div id="unitFields"></div><button class="btn" onclick="T.unit()">Convert</button><div id="r"></div>`,
+    calc:()=>{
+      const cat=id('unitCat').value,v=+id('uVal').value,d=id('uDir').value;
+      const ops={temp:[v=>(v-32)*5/9,v=>v*9/5+32],weight:[v=>v*.453592,v=>v/.453592],dist:[v=>v*1.60934,v=>v/1.60934],vol:[v=>v*3.78541,v=>v/3.78541],area:[v=>v*.0929,v=>v/.0929]};
+      const lbls={temp:['°F','°C'],weight:['lbs','kg'],dist:['miles','km'],vol:['gal','L'],area:['ft²','m²']};
+      const fn=ops[cat][d==='a'?0:1],l=lbls[cat],r=fn(v),from=d==='a'?l[0]:l[1],to=d==='a'?l[1]:l[0];
+      res('r',`${r.toFixed(3)} ${to}`,`${v} ${from} = ${r.toFixed(4)} ${to}`,'Result');
+    }
+  },
+  mortgage:{
+    title:'🏠 Mortgage Calculator',
+    render:()=>`<div class="field"><label>Home Price ($)</label><input type="number" id="hp" placeholder="400000"/></div><div class="row2"><div class="field"><label>Down Payment ($)</label><input type="number" id="dp" placeholder="80000"/></div><div class="field"><label>Interest Rate (%)</label><input type="number" id="ir" placeholder="7.2" step="0.1"/></div></div><div class="field"><label>Loan Term</label><select id="term"><option value="360">30 years</option><option value="180">15 years</option><option value="240">20 years</option></select></div><button class="btn" onclick="T.mortgage()">Calculate</button><div id="r"></div>`,
+    calc:()=>{
+      const P=+id('hp').value-(+id('dp').value||0),r=+id('ir').value/100/12,n=+id('term').value;
+      if(!P||!r)return;
+      const m=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1),tot=m*n,int=tot-P;
+      res('r',`$${fmt(m.toFixed(0))}`,`Principal: $${fmt(P.toFixed(0))} · Total interest: $${fmt(int.toFixed(0))}<br>Total paid: $${fmt(tot.toFixed(0))}`,'Monthly Payment');
+    }
+  },
+  bmi:{
+    title:'⚖️ BMI Calculator',
+    render:()=>`<div class="row2"><div class="field"><label>Height (ft)</label><input type="number" id="ft" placeholder="5"/></div><div class="field"><label>Height (in)</label><input type="number" id="in" placeholder="10"/></div></div><div class="field"><label>Weight (lbs)</label><input type="number" id="wt" placeholder="170"/></div><button class="btn" onclick="T.bmi()">Calculate BMI</button><div id="r"></div>`,
+    calc:()=>{
+      const h=(+id('ft').value*12)+(+id('in').value),w=+id('wt').value;
+      if(!h||!w)return;
+      const b=(w/(h*h))*703,cat=b<18.5?'Underweight':b<25?'Normal weight':b<30?'Overweight':'Obese';
+      const col=b<18.5?'#60a5fa':b<25?'#4ade80':b<30?'#facc15':'#f87171';
+      document.getElementById('r').innerHTML=`<div class="result-box"><div class="result-label">Your BMI</div><div class="result-value" style="color:${col}">${b.toFixed(1)}</div><div class="result-detail">Category: <strong style="color:${col}">${cat}</strong><br><small style="color:#666">Healthy range: 18.5 – 24.9</small></div></div>`;
+    }
+  },
+  age:{
+    title:'🎂 Age Calculator',
+    render:()=>`<div class="field"><label>Your Birthday</label><input type="date" id="bd"/></div><button class="btn" onclick="T.age()">Calculate Age</button><div id="r"></div>`,
+    calc:()=>{
+      const bd=new Date(id('bd').value);if(isNaN(bd))return;
+      const now=new Date();
+      let y=now.getFullYear()-bd.getFullYear(),m=now.getMonth()-bd.getMonth(),d=now.getDate()-bd.getDate();
+      if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
+      if(m<0){y--;m+=12;}
+      const nx=new Date(now.getFullYear(),bd.getMonth(),bd.getDate());
+      if(nx<=now)nx.setFullYear(nx.getFullYear()+1);
+      const days=Math.round((nx-now)/86400000);
+      res('r',`${y} years`,`${y} years, ${m} months, ${d} days<br>🎂 Next birthday in <strong style="color:var(--accent)">${days} days</strong>`,'Your Age');
+    }
+  },
+  fuel:{
+    title:'⛽ Road Trip Cost',
+    render:()=>`<div class="field"><label>Distance (miles)</label><input type="number" id="mi" placeholder="350"/></div><div class="row2"><div class="field"><label>Your Car's MPG</label><input type="number" id="mpg" placeholder="30"/></div><div class="field"><label>Gas Price ($/gal)</label><input type="number" id="gp" placeholder="3.50" step="0.01"/></div></div><button class="btn" onclick="T.fuel()">Estimate Cost</button><div id="r"></div>`,
+    calc:()=>{
+      const mi=+id('mi').value,mpg=+id('mpg').value,gp=+id('gp').value;
+      if(!mi||!mpg||!gp)return;
+      const gals=mi/mpg,cost=gals*gp;
+      res('r',`$${cost.toFixed(2)}`,`${gals.toFixed(1)} gallons · ${mi} miles at ${mpg} MPG<br>Round trip: <strong style="color:var(--accent)">$${(cost*2).toFixed(2)}</strong>`,'Total Gas Cost');
+    }
+  },
+  savings:{
+    title:'📈 Savings Goal Calculator',
+    render:()=>`<div class="field"><label>Savings Goal ($)</label><input type="number" id="goal" placeholder="10000"/></div><div class="field"><label>Already Saved ($)</label><input type="number" id="sv" value="0"/></div><div class="row2"><div class="field"><label>Target Date</label><input type="date" id="td"/></div><div class="field"><label>Annual Interest (%)</label><input type="number" id="si" value="0" step="0.1"/></div></div><button class="btn" onclick="T.savings()">Calculate</button><div id="r"></div>`,
+    calc:()=>{
+      const goal=+id('goal').value,sv=+id('sv').value||0,date=new Date(id('td').value),rate=+id('si').value/100/12;
+      if(!goal||isNaN(date))return;
+      const months=Math.max(1,Math.round((date-new Date())/(1000*60*60*24*30)));
+      const needed=goal-sv;
+      const mo=rate===0?needed/months:(needed*rate)/(Math.pow(1+rate,months)-1);
+      res('r',`$${fmt(mo.toFixed(0))}`,`${months} months to save $${goal.toLocaleString()}<br>Starting from $${sv.toLocaleString()} already saved`,'Monthly savings needed');
+    }
+  },
+  grade:{
+    title:'📝 Final Exam Grade Needed',
+    render:()=>`<div class="field"><label>Current Grade (%)</label><input type="number" id="cg" placeholder="82"/></div><div class="row2"><div class="field"><label>Desired Grade (%)</label><input type="number" id="dg" placeholder="90"/></div><div class="field"><label>Final Exam Weight (%)</label><input type="number" id="ew" placeholder="30"/></div></div><button class="btn" onclick="T.grade()">Calculate</button><div id="r"></div>`,
+    calc:()=>{
+      const cur=+id('cg').value,des=+id('dg').value,w=+id('ew').value/100;
+      if(!cur||!des||!w)return;
+      const needed=(des-cur*(1-w))/w;
+      const col=needed<=100?(needed<=70?'#4ade80':'#facc15'):'#f87171';
+      document.getElementById('r').innerHTML=`<div class="result-box"><div class="result-label">You need on the final</div><div class="result-value" style="color:${col}">${needed.toFixed(1)}%</div><div class="result-detail">${needed>100?'⚠️ Not mathematically possible — focus on extra credit':needed>90?'💪 Tough but doable!':'✅ Very achievable!'}</div></div>`;
+    }
+  }
+};
+
+// Helpers
+const id=i=>document.getElementById(i);
+const fmt=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const res=(elId,val,detail,lbl)=>{
+  id(elId).innerHTML=`<div class="result-box"><div class="result-label">${lbl}</div><div class="result-value">${val}</div><div class="result-detail">${detail}</div></div>`;
+};
+
+const T={};
+Object.keys(tools).forEach(k=>T[k]=()=>tools[k].calc());
+
+function openTool(k){
+  document.getElementById('panelTitle').textContent=tools[k].title;
+  document.getElementById('panelBody').innerHTML=tools[k].render();
+  document.getElementById('toolPanel').classList.add('active');
+  if(k==='unit')renderUF();
+}
+function closeTool(){document.getElementById('toolPanel').classList.remove('active');}
+
+function renderUF(){
+  const cat=id('unitCat').value;
+  const dirs={temp:['°F → °C','°C → °F'],weight:['lbs → kg','kg → lbs'],dist:['miles → km','km → miles'],vol:['gallons → liters','liters → gallons'],area:['ft² → m²','m² → ft²']};
+  id('unitFields').innerHTML=`<div class="row2"><div class="field"><label>Value</label><input type="number" id="uVal" placeholder="0"/></div><div class="field"><label>Direction</label><select id="uDir"><option value="a">${dirs[cat][0]}</option><option value="b">${dirs[cat][1]}</option></select></div></div>`;
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTool();});
+</script>
+</body>
+</html>
